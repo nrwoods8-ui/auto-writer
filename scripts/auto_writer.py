@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Planner for the /royalwing skill.
+"""Planner for the /auto-writer skill.
 
 Prepares a run that types a text into a Google Doc one character at a time
 (0.75 s apart by default) for screen-recorded footage, with one grammar
@@ -192,10 +192,10 @@ def normalize(text: str) -> str:
 TYPER_TEMPLATE = r"""const TEXT = __TEXT__;
 const DELAY_MS = __DELAY_MS__;
 let result;
-const prev = window.__royalwing;
+const prev = window.__autowriter;
 const frame = document.querySelector('.docs-texteventtarget-iframe');
 if (prev && !prev.done) {
-  result = {started: false, error: 'a royalwing run is already typing in this tab', typed: prev.typed, total: prev.total};
+  result = {started: false, error: 'an auto-writer run is already typing in this tab', typed: prev.typed, total: prev.total};
 } else if (!frame) {
   result = {started: false, error: 'no Google Docs editor in this tab'};
 } else {
@@ -213,7 +213,7 @@ if (prev && !prev.done) {
     el.dispatchEvent(new KeyboardEvent('keypress', {key: ch, charCode: c, keyCode: c, which: c, bubbles: true, cancelable: true}));
   };
   const chars = Array.from(TEXT);
-  const run = window.__royalwing = {total: chars.length, typed: 0, done: false, delayMs: DELAY_MS, startedAt: Date.now()};
+  const run = window.__autowriter = {total: chars.length, typed: 0, done: false, delayMs: DELAY_MS, startedAt: Date.now()};
   (async () => {
     let due = Date.now();
     try {

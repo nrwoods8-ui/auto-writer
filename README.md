@@ -1,4 +1,4 @@
-# royalwing
+# auto-writer
 
 A [Claude Code](https://claude.com/claude-code) skill that types a text into a Google Doc one character at a time, 0.75 s per keystroke, for screen-recorded typing footage. On every 20th word it types a natural grammar slip (their/there, was/were, a/an, a dropped "the") and leaves it in, so the footage doesn't look machine-perfect.
 
@@ -13,7 +13,7 @@ It's built for videos and demos. Please don't use it to misrepresent how a docum
 ## Install
 
 ```bash
-git clone https://github.com/nrwoods8-ui/royalwing ~/.claude/skills/royalwing
+git clone https://github.com/nrwoods8-ui/auto-writer ~/.claude/skills/auto-writer
 ```
 
 ## Use
@@ -21,7 +21,7 @@ git clone https://github.com/nrwoods8-ui/royalwing ~/.claude/skills/royalwing
 In Claude Code:
 
 ```
-/royalwing <your text>
+/auto-writer <your text>
 ```
 
 Add a Google Doc link to type into an existing doc (the text is appended at the end). Without one, a new doc is created.
@@ -46,8 +46,8 @@ Claude then:
 | File | Role |
 |---|---|
 | `SKILL.md` | The instructions Claude follows |
-| `scripts/royalwing.py` | `split` lists the words and mistake slots. `build` applies the chosen slips and writes `final.txt`, `typer.js` and `verify.js` |
-| `typer.js` (generated) | Dispatches keypress events into the Docs editor's text-input frame on a fixed 0.75 s schedule, and exposes progress on `window.__royalwing` |
+| `scripts/auto_writer.py` | `split` lists the words and mistake slots. `build` applies the chosen slips and writes `final.txt`, `typer.js` and `verify.js` |
+| `typer.js` (generated) | Dispatches keypress events into the Docs editor's text-input frame on a fixed 0.75 s schedule, and exposes progress on `window.__autowriter` |
 | `verify.js` (generated) | Reads the doc's `mobilebasic` view and compares a hash of the expected text inside the page |
 
 Options for `build`: `--every` (words per slip, default 20), `--delay` (seconds per character, default 0.75) and `--skip` (characters already typed, for resuming).
